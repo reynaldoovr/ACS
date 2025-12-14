@@ -1,0 +1,34 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+together {
+    abstract class Area {
+        - id : String
+        - description : String
+        - father : Partition
+        + Area(id : String, description : String, father : Partition)
+        + getId() : String
+        + abstract acceptVisitor(visitor : Visitor)
+    }
+
+    class Partition extends Area {
+        - areas : ArrayList<Area>
+        + Partition(id : String, description : String,father : Partition)
+        + addArea (area: Area)
+        + getAreas() : ArrayList<Area>
+        + acceptVisitor(visitor : Visitor)
+    }
+
+    class Space extends Area {
+        - doors : ArrayList<Door>
+        + Space (id : String, description : String, father : Partition)
+        + setDoorsGivingAccess(door : Door)
+        + getDoors() : ArrayList<Door>
+        + acceptVisitor(visitor : Visitor)
+    }
+
+    Partition o--> "*" Area : areas
+
+}
+
+@enduml

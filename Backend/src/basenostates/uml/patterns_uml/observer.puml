@@ -1,0 +1,39 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+together{
+    class UnlockShortly implements Observer {
+        - secondsElapsed : int
+        + UnlockShortly(door : Door)
+        + open()
+        + close()
+        + lock()
+        + unlock()
+        + update(o : Observable, arg : Object)
+    }
+}
+
+together {
+    interface Observer{
+        + update(o : Observable, arg : Object)
+    }
+
+    abstract class Observable {
+        + addObserver(o : Observer)
+        + deleteObserver(o : Observer)
+        + setChanged()
+        + notifyObserver(arg: Object)
+    }
+
+    class Clock extends Observable{
+        - timer : Timer
+        - static instance : Clock
+        + Clock()
+        + static getInstance() : Clock
+        + startClock()
+    }
+
+    Observable o--> "*" Observer : observers
+}
+
+@enduml

@@ -1,0 +1,7 @@
+En la fita 2, se'ns va demanar canviar el tipus de columna que hi havia
+en fita1.html i fita2.html, previament estava Relative time però l'hem canviat
+a tipus Date per visualitzar la data que s'ha executat el logger i el temps.
+
+Altre canvi que ens van proposar va ser la creació de diagrames de clases
+per als dissenys de patrons, és a dir, mostrar un diagrama de classe de les classes
+de patrón Singleton o Composite,etc...

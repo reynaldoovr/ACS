@@ -1,0 +1,34 @@
+@startuml
+skinparam classAttributeIconSize 0
+'https://plantuml.com/sequence-diagram
+
+together {
+    interface Visitor {
+        + visitSpace(space : Space)
+        + visitPartition(partition: Partition)
+    }
+
+    class AreaFinderVisitor {
+        - id : String
+        - foundArea : Area
+        - spaces : ArrayList<Space>
+        + AreaFinderVisitor(id : String)
+        + getFoundArea() : Area
+        + getSpaces() : ArrayList<Space>
+        + visitSpace (space : Space)
+        + visitPartition(partition: Partition)
+    }
+
+    class DoorCollectorVisitor {
+        - doors: ArrayList<Door>
+        + DoorCollectorVisitor()
+        + getDoors() : ArrayList<Door>
+        + visitSpace(space: Space)
+        + visitPartition (partition: Partition)
+    }
+
+    Visitor <|.. AreaFinderVisitor
+    Visitor <|.. DoorCollectorVisitor
+
+}
+@enduml

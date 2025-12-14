@@ -1,0 +1,160 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+
+together {
+    abstract class Area {
+        - id : String
+        - description : String
+        - father : Partition
+        + Area(id : String, description : String, father : Partition)
+        + getId() : String
+        + abstract acceptVisitor(visitor : Visitor)
+    }
+}
+
+together{
+    class Door{
+    - id : String
+    - closed : boolean
+    - state : DoorState
+    - fromSpace : Space
+    - toSpace : Space
+    + Door (id : String,fromSpace : Space,toSpace : Space)
+    + processRequest(request : RequestReader)
+    + setState (state : DoorState)
+    - doAction(String action)
+    + toJson
+    }
+
+    abstract class DoorState {
+        - doors : Door
+        - name : String
+        + DoorState(door : Door)
+        + getName() : String
+        + abstract open()
+        + abstract close()
+        + abstract lock()
+        + abstract unlock()
+    }
+
+    class Locked extends DoorState {
+        + Locked(door : Door)
+        + open()
+        + close()
+        + lock()
+        + unlock()
+    }
+
+    class Unlocked extends DoorState {
+        + Unlocked(door : Door)
+        + open()
+        + close()
+        + lock()
+        + unlock()
+    }
+
+    class Propped extends DoorState {
+        + Propped(door : Door)
+        +open()
+        + close()
+        + lock()
+        + unlock()
+    }
+
+    class UnlockShortly extends DoorState implements Observer {
+        - secondsElapsed : int
+        + UnlockShortly(door : Door)
+        + open()
+        + close()
+        + lock()
+        + unlock()
+        + update(o : Observable, arg : Object)
+    }
+
+    DoorState --> "1" Door : door
+    Door --> "1" DoorState : state
+}
+
+together {
+    interface Observer{
+        + update(o : Observable, arg : Object)
+    }
+
+    abstract class Observable {
+        + addObserver(o : Observer)
+        + deleteObserver(o : Observer)
+        + setChanged()
+        + notifyObserver(arg: Object)
+    }
+
+    class Clock extends Observable{
+        - timer : Timer
+        - static instance : Clock
+        + Clock()
+        + static getInstance() : Clock
+        + startClock()
+    }
+
+    Observable o--> "*" Observer : observers
+}
+
+together{
+    class DirectoryAreas {
+        - static rootArea : Area
+        - static allDoors : ArrayList<Door>
+        - static areasWithoutFather : ArrayList<Area>
+        - uniqueInstance : DirectoryAreas
+        + static makeAreas()
+        + static findAreaById(id : String) : Area
+        + static findDoorById(id : String) : Door
+        + static getRootArea() : Area
+        + static getInstance() : DirectoryAreas
+    }
+
+    class DirectoryDoors {
+        - static allDoors : ArrayList<Door>
+        - uniqueInstance : DirectoryDoors
+        + static makeDoors()
+        + static getAllDoors() : ArrayList<Door>
+        + static getInstance() : DirectoryDoors
+    }
+
+    class DirectoryUserGroups{
+        - static userGroups : ArrayList<UserGroup>
+        - uniqueInstance : DirectoryUserGroups
+        + static makeUserGroups()
+        + static findUserByCredential(String credential) : User
+        + static getInstance() : DirectoryUserGroups
+    }
+
+    DirectoryAreas --> Area : rootArea
+    DirectoryDoors --> Door : doors
+    DirectoryUserGroups --> UserGroup : userGroups
+}
+
+together{
+
+    class UserGroup {
+        - name : String
+        - actions : ArrayList<String>
+        - areas : ArrayList<Area>
+        - schedule : Schedule
+        - users : List<User>
+        + UserGroup(name : String, actions : ArrayList<String>, areas : ArrayList<Area>, schedule : Schedule)
+        + addUser(user : User)
+        + getUsers() : List<User>
+        + hasPermission(permission : String) : boolean
+        + getName()
+        + canBeInSpace(space : Space) : boolean
+        + isInWorkSchedule(requestDateTime : LocalDateTime) : boolean
+        + isActionsAuthorized(action : String, space : Space, requestDateTime : LocalDateTime) : boolean
+        + getSpaces() : ArrayList<Space>
+    }
+
+
+
+}
+
+
+@enduml

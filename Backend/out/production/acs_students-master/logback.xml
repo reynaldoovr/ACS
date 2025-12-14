@@ -1,0 +1,41 @@
+<configuration>
+
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{yyyy-MM-dd HH:mm:ss} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+
+    </appender>
+
+    <!-- Logs per la fita1 -->
+    <appender name="FITA1_FILE" class = "ch.qos.logback.core.FileAppender">
+        <file>logs/fita1.html</file>
+        <encoder class="ch.qos.logback.core.encoder.LayoutWrappingEncoder">
+            <layout class="ch.qos.logback.classic.html.HTMLLayout">
+                <pattern>%d{yyyy-MM-dd HH:mm:ss}%thread%-5level%logger%msg</pattern>
+            </layout>
+        </encoder>
+    </appender>
+
+    <!-- Logs per la fita2 -->
+    <appender name="FITA2_FILE" class = "ch.qos.logback.core.FileAppender">
+        <file>logs/fita2.html</file>
+        <encoder class="ch.qos.logback.core.encoder.LayoutWrappingEncoder">
+            <layout class="ch.qos.logback.classic.html.HTMLLayout">
+                <pattern>%d{yyyy-MM-dd HH:mm:ss}%thread%-5level%logger%msg</pattern>
+            </layout>
+        </encoder>
+    </appender>
+
+    <logger name="basenostates.fita1" level="DEBUG" additivity="false">
+        <appender-ref ref="FITA1_FILE"/>
+    </logger>
+
+    <logger name="basenostates.fita2" level="DEBUG" additivity="false">
+        <appender-ref ref="FITA2_FILE"/>
+    </logger>
+
+    <root level="debug">
+        <appender-ref ref="STDOUT"/>
+    </root>
+</configuration>

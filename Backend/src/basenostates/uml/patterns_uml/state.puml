@@ -1,0 +1,68 @@
+@startuml
+skinparam classAttributeIconSize 0
+
+together{
+    class Door{
+    - id : String
+    - closed : boolean
+    - state : DoorState
+    - fromSpace : Space
+    - toSpace : Space
+    + Door (id : String,fromSpace : Space,toSpace : Space)
+    + processRequest(request : RequestReader)
+    + setState (state : DoorState)
+    - doAction(String action)
+    + toJson
+    }
+
+    abstract class DoorState {
+        - doors : Door
+        - name : String
+        + DoorState(door : Door)
+        + getName() : String
+        + abstract open()
+        + abstract close()
+        + abstract lock()
+        + abstract unlock()
+    }
+
+    class Locked extends DoorState {
+        + Locked(door : Door)
+        + open()
+        + close()
+        + lock()
+        + unlock()
+    }
+
+    class Unlocked extends DoorState {
+        + Unlocked(door : Door)
+        + open()
+        + close()
+        + lock()
+        + unlock()
+    }
+
+    class Propped extends DoorState {
+        + Propped(door : Door)
+        +open()
+        + close()
+        + lock()
+        + unlock()
+    }
+
+    class UnlockShortly extends DoorState {
+        - secondsElapsed : int
+        + UnlockShortly(door : Door)
+        + open()
+        + close()
+        + lock()
+        + unlock()
+        + update(o : Observable, arg : Object)
+    }
+
+    DoorState --> "1" Door : door
+    Door --> "1" DoorState : state
+
+}
+
+@enduml
